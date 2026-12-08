@@ -4,6 +4,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/drive-music-player/',
+  base: '/swaar/',
   plugins: [react(), tailwindcss()],
 })

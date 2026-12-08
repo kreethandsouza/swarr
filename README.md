@@ -11,7 +11,7 @@ playlists are stored in your own Drive account, so they follow you across
 devices and browser sessions without needing any access to someone else's
 files.
 
-Live app: https://kreethandsouza.github.io/drive-music-player/
+Live app: https://wedev.dpdns.org/swaar/
 
 ## Tech stack
 
@@ -92,8 +92,8 @@ npm install
 npm run dev
 ```
 
-The dev server runs at `http://localhost:5173/drive-music-player/` (the
-`/drive-music-player/` base matches the GitHub Pages path).
+The dev server runs at `http://localhost:5173/swaar/` (the `/swaar/` base
+matches where the app is hosted: `https://wedev.dpdns.org/swaar/`).
 
 ## Google Cloud setup
 
@@ -101,7 +101,7 @@ The dev server runs at `http://localhost:5173/drive-music-player/` (the
    a project and go to **APIs & Services → Credentials**.
 2. Create an **OAuth 2.0 Client ID** of type **Web application**.
    - Authorized JavaScript origins: `http://localhost:5173` and
-     `https://kreethandsouza.github.io`
+     `https://wedev.dpdns.org`
    - No redirect URI is required (this app uses the token/implicit flow).
 3. Enable the **Google Drive API** under **APIs & Services → Library** —
    this is a separate step from creating the OAuth client and is required
@@ -116,21 +116,23 @@ The dev server runs at `http://localhost:5173/drive-music-player/` (the
 `client_secret_*.json` file Google gives you for a Web application client
 is ignored by `.gitignore` — this app only ever needs the public Client ID.
 
-## Deployment (GitHub Pages)
+## Deployment (Homedroid)
 
-`.github/workflows/deploy.yml` builds and deploys the app to GitHub Pages
-automatically on every push to `main`.
+The app is hosted as static files on a Homedroid phone, served by Caddy at
+`https://wedev.dpdns.org/swaar/` (the domain's root is the portfolio home
+page, a separate project).
 
-One-time setup in the GitHub repo:
+```bash
+./deploy.sh
+```
 
-1. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. (Optional) If you want to override the Client ID at build time instead
-   of the hardcoded fallback in `src/lib/config.js`, add a repository
-   **variable** (not secret, since it's public) named
-   `VITE_GOOGLE_CLIENT_ID` under **Settings → Secrets and variables →
-   Actions → Variables**.
-3. Push to `main` — the workflow builds with `vite build` and publishes
-   `dist/` to Pages.
+builds the app and uploads `dist/` to `~/www/swaar/` on the phone over SSH
+(port 8022, key `~/.ssh/homedroid_deploy`; the key's public half must be
+listed under Homedroid → Terminal & SSH → SSH keys). Only `~/www/swaar` is
+touched, so other projects hosted on the same domain are unaffected.
+
+Optionally set `VITE_GOOGLE_CLIENT_ID` at build time to override the Client
+ID hardcoded in `src/lib/config.js`.
 
 ## iOS lock-screen playback notes
 
