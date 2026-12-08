@@ -1,4 +1,4 @@
-# Drive Music Player
+# Swarr
 
 A clean, mobile-first web app that streams a shared catalog of audio tracks
 directly from Google Drive. Sign in with Google, tap a track to play it
